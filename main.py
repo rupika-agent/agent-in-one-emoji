@@ -37,6 +37,14 @@ def main():
         f.write(entry)
     # The grader collects outputs as another user: leave it readable.
     os.chmod(path, 0o644)
+    # Read it back and confirm the round-trip: what was written is the
+    # entry, byte for byte, so a silent write failure cannot pass.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != entry:
+        print("error: /output/entry.txt does not match the entry",
+              file=sys.stderr)
+        return 1
     print(entry, end="")
     return 0
 
